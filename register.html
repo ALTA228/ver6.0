@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalSync — Реєстрація</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Виправляємо верстку, щоб нічого не падало вниз */
+        .clearfix {
+            display: flex; /* Рядкова структура */
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            width: 95%;
+            margin: 0 auto;
+        }
+
+        #leftBlock, #rightBlock {
+            width: 20%;
+            flex-shrink: 0;
+        }
+
+        #infopage {
+            flex-grow: 1; /* Центральний блок займає все вільне місце */
+            min-width: 400px;
+        }
+
+        /* Стиль для нормальної кнопки */
+        .butt-modern {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+            font-family: inherit;
+        }
+
+            .butt-modern:hover {
+                background: #00d4ff;
+                color: #0b111a;
+                box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            }
+
+        .loading-note {
+            margin-top: 15px;
+            font-size: 0.85em;
+            color: #94a3b8;
+            font-style: italic;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>VITALSYNC :: ІНІЦІАЛІЗАЦІЯ ПРОФІЛЮ</h1>
+    </header>
+
+    <div class="clearfix">
+
+        <div id="leftBlock">
+            <h3>Вимоги безпеки</h3>
+            <p class="note">Використовуйте унікальний логін та складний пароль для захисту ваших біометричних даних.</p>
+        </div>
+
+        <div id="infopage">
+            <center>
+                <h2 style="color: #00d4ff;">[ НОВИЙ КОРИСТУВАЧ ]</h2>
+                <form id="reg-form">
+                    <p>
+                        Логін: <br>
+                        <input type="text" id="reg-login" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px; width: 80%; border-radius: 5px;">
+                    </p>
+
+                    <p>
+                        Пароль: <br>
+                        <input type="password" id="reg-pass" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px; width: 80%; border-radius: 5px;">
+                    </p>
+
+                    <div class="dws" style="margin-top: 20px;">
+                        <button type="button" onclick="registerUser()" class="butt-modern">СТВОРИТИ АККАУНТ</button>
+                    </div>
+
+                    <p class="loading-note">
+                        <span style="color: #f1c40f;">●</span> Обробка даних може тривати до 60 секунд.<br>
+                        Сервер синхронізує біометричні протоколи...
+                    </p>
+                </form>
+            </center>
+        </div>
+
+        <div id="rightBlock">
+            <h3>СЕРВЕР</h3>
+            <p class="note">Статус: <span class="green">READY</span></p>
+            <p>Версія ядра: 3.0</p>
+        </div>
+
+    </div> <footer>
+        <p>VitalSync Security Protocol &copy; 2026</p>
+    </footer>
+
+    <script>
+        async function registerUser() {
+            const login = document.getElementById('reg-login').value;
+            const pass = document.getElementById('reg-pass').value;
+
+            if (!login || !pass) {
+                alert("Помилка: Поля не можуть бути порожніми!");
+                return;
+            }
+
+            const btn = document.querySelector('.butt-modern');
+            btn.innerText = "СИНХРОНІЗАЦІЯ...";
+            btn.style.opacity = "0.6";
+
+            try {
+                // ПЕРЕПИСАНО НА ЛОКАЛЬНИЙ ПОРТ ТВОГО СЕРВЕРА 10000
+                const response = await fetch('http://localhost:10000/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ login: login, password: pass })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    localStorage.setItem('vitalsync_id', data.userId);
+                    window.location.href = 'profile.html';
+                } else {
+                    alert("Помилка: " + (data.error || "Невідома помилка"));
+                    btn.innerText = "СТВОРИТИ АККАУНТ";
+                    btn.style.opacity = "1";
+                }
+            } catch (error) {
+                console.error("Помилка з'єднання з локальним сервером:", error);
+                alert("Помилка: Не вдалося зв'язатися з локальним Node.js сервером. Перевірте, чи запущений сервер у консолі Visual Studio!");
+                btn.innerText = "СТВОРИТИ АККАУНТ";
+                btn.style.opacity = "1";
+            }
+        }
+    </script>
+
+</body>
+</html>

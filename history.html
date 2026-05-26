@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalSync — Журнал Синхронізації</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        .history-card {
+            background: rgba(11, 17, 26, 0.8);
+            border: 1px solid #1a2635;
+            border-left: 4px solid #00d4ff;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+            .history-card:hover {
+                border-left: 4px solid #2ecc71;
+                background: rgba(0, 212, 255, 0.05);
+            }
+
+        .timestamp {
+            color: #566573;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .data-item {
+            color: #94a3b8;
+            font-size: 0.95em;
+        }
+
+            .data-item b {
+                color: #fff;
+            }
+    </style>
+</head>
+<body>
+    <header style="padding: 20px; text-align: center;">
+        <h1 style="color: #00d4ff; letter-spacing: 3px;">[ АРХІВ СИНХРОНІЗАЦІЇ VitalSync ]</h1>
+        <a href="profile.html" style="color: #566573; text-decoration: none;">← ПОВЕРНУТИСЯ ДО ТЕРМІНАЛА</a>
+    </header>
+
+    <div id="history-list" style="width: 80%; margin: 0 auto; padding-bottom: 50px;">
+        <div style="text-align: center; color: #566573; margin-top: 50px;">Завантаження логів...</div>
+    </div>
+
+    <script>
+        const currentUserId = localStorage.getItem('vitalsync_id');
+
+        async function loadHistory() {
+            if (!currentUserId) return;
+
+            try {
+                // Переписано на локальний Node.js порт 10000
+                const response = await fetch(`http://localhost:10000/api/history/${currentUserId}`);
+                const data = await response.json();
+                const container = document.getElementById('history-list');
+                container.innerHTML = '';
+
+                data.forEach(log => {
+                    const dateSource = log.date_recorded || log.created_at;
+                    const logDate = new Date(dateSource).toLocaleDateString('uk-UA', {
+                        year: 'numeric', month: 'long', day: 'numeric'
+                    });
+
+                    const card = document.createElement('div');
+                    card.className = 'history-card';
+                    card.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #1a2635; padding-bottom: 8px;">
+                                <span style="color: #00d4ff; font-weight: bold; font-size: 1.1em;">📅 ДАТА: ${logDate}</span>
+                                <span style="color: #566573;">ID_SYNC: ${log.id}</span>
+                            </div>
+                            <div class="data-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px;">
+                                <div class="data-item">⚖️ Вага: <b>${log.weight} кг</b></div>
+                                <div class="data-item">📏 Зріст: <b>${log.height} см</b></div>
+                                <div class="data-item">🏃 Кроки: <b>${log.distance_km} км</b></div>
+                                <div class="data-item">😴 Сон: <b>${log.sleep_hours} год</b></div>
+                                <div class="data-item">🔥 Ккал: <b>${log.calories_intake} / ${log.kcal_target}</b></div>
+                                <div class="data-item">💧 Вода: <b>${log.water_liters} л</b></div>
+                            </div>
+                            <div style="margin-top: 10px; text-align: right;">
+                                <small style="color: #2ecc71;">● СИНХРОНІЗАЦІЯ: ОСТАННЯ ВЕРСІЯ</small>
+                            </div>
+                        `;
+                    container.appendChild(card);
+                });
+            } catch (e) {
+                console.error("Помилка завантаження історії", e);
+            }
+        }
+        window.onload = loadHistory;
+    </script>
+</body>
+</html>

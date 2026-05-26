@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalSync — Твій шлях до гармонії</title>
+    <meta name="description" content="Презентація інноваційної системи моніторингу здоров'я VitalSync">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        /* Ізольована сітка суто для головної сторінки — інші файли її не бачать */
+        .index-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px; /* Чіткі розміри для всіх колонок */
+            gap: 25px;
+            padding: 20px;
+            align-items: start;
+            max-width: 1650px;
+            margin: 0 auto;
+        }
+
+        #leftBlock.index-panel, #rightBlock.index-panel {
+            width: 100% !important;
+            margin: 0 !important;
+            float: none !important;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-sizing: border-box;
+        }
+
+        #infopage.index-center {
+            width: 100% !important;
+            margin: 0 !important;
+            float: none !important;
+            background: rgba(11, 17, 26, 0.7);
+            border: 1px solid #1a2635;
+            padding: 30px;
+            border-radius: 5px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tech-card {
+            background: rgba(0, 212, 255, 0.03);
+            border: 1px solid rgba(26, 38, 53, 0.5);
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Стиль для правильного масштабування біо-навігації */
+        .bio-navigation-map {
+            width: 100%;
+            max-width: 650px; /* Картинка стає ширшою та заповнює центр */
+            height: auto;
+            display: block;
+            margin: 15px auto 0;
+            border-radius: 4px;
+            filter: drop-shadow(0 0 12px rgba(0,212,255,0.15));
+        }
+    </style>
+</head>
+<body>
+
+    <header style="display: flex; align-items: center; justify-content: center; padding: 25px; background: rgba(0, 212, 255, 0.03); border: 0px solid transparent !important; border-width: 0px !important; outline: none !important; box-shadow: none !important; position: relative; margin-bottom: 20px;">
+        <img src="media/logo.png" width="50" alt="VS" style="position: absolute; left: 40px; border: 0px solid transparent !important; border-width: 0px !important; outline: none !important; box-shadow: none !important; border-radius: 5px;">
+        <h1 style="margin: 0; letter-spacing: 5px; font-size: 1.8em; text-shadow: 0 0 15px rgba(0,212,255,0.4);">VITALSYNC :: ЕКОСИСТЕМА МАЙБУТНЬОГО</h1>
+        <div style="position: absolute; right: 40px; font-family: monospace; color: #566573; font-size: 0.8em;">SYS_VER: 3.0.42</div>
+    </header>
+
+    <div class="index-grid">
+
+        <div id="leftBlock" class="index-panel">
+            <h3 align="center" style="color: #00d4ff; margin-bottom: 15px;">[ TERMINAL_SPECS ]</h3>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">📟</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">Data Manual</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Інтерактивний ввод біометричних показників користувача.</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">📊</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">Local Analytics</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Миттєвий локальний розрахунок індексу маси тіла (BMI) та калорій.</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">💾</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">SQL Storage</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Збереження щоденних логів у базу MySQL на базі хмари Aiven.</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">🛡️</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">User Verified</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Авторизований доступ до термінала за ID сесії користувача.</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">⚙️</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">Hardware Core</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Контур оптимізації процесів та синхронізації системних потоків.</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">🔑</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">Secure Hash</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Криптографічний захист пакетів даних наскрізним шифруванням.</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">⚡</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">Quantum Stream</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Високошвидкісний потік оптимізації для зв'язку з Render.</p>
+                </div>
+            </div>
+
+            <div class="tech-card" style="margin-top: 15px; border-color: #2ecc71;">
+                <span style="font-size: 1.5em;">📡</span>
+                <div>
+                    <b style="color: #2ecc71; font-size: 0.9em;">Node Status</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">CONNECTION: STABLE</p>
+                </div>
+            </div>
+
+            <div class="quote-box" style="margin-top: 15px; padding-top: 10px;">
+                <p class="note" style="font-size: 0.75em; border-left: 2px solid #00d4ff; padding-left: 10px; margin: 0;">"Твій організм — твоя зона відповідальності. Вводь дані. Аналізуй. Дій."</p>
+            </div>
+        </div>
+
+        <div id="infopage" class="index-center">
+            <h2 align="center" style="color: #fff; margin: 0;">РЕВОЛЮЦІЯ У МОНІТОРИНГУ ЗДОРОВ'Я</h2>
+            <p style="color: #94a3b8; line-height: 1.6; margin: 0;">
+                <b>VitalSync</b> — це твій персональний біо-асистент. Система збирає тисячі точок даних, щоб надати тобі одну просту відповідь: <i>як ти почуваєшся насправді?</i>
+            </p>
+
+            <h3 style="color: #00d4ff; margin: 5px 0 0;">КЛЮЧОВІ ПЕРЕВАГИ СИСТЕМИ:</h3>
+            <ul style="line-height: 1.8; color: #94a3b8; margin: 0; padding-left: 20px;">
+                <li><b>Глибока інтеграція біометрії:</b> Моніторинг якості сну, фізичної активності та нутрієнтів харчування в межах єдиного інтерактивного дашборду реального часу.</li>
+                <li><b>Автоматизована персоналізація:</b> Розумне підлаштування під індивідуальні циркадні ритми та розрахунок оптимального часу для фаз відновлення центральної нервової системи.</li>
+                <li><b>Предуктивна прогностика стану:</b> Своєчасне попередження про перевтому, дефіцит макронутрієнтів або профіцит калорій на основі аналізу логів.</li>
+            </ul>
+
+            <div style="text-align: center; margin: 5px 0;">
+                <a href="javascript:void(0)" onclick="startVitalSync()" class="butt-neon" style="padding: 15px 30px; text-decoration: none; font-weight: bold;">ПОЧАТИ МОНІТОРИНГ</a>
+            </div>
+
+            <hr color="#1a2635" style="width: 100%; margin: 5px 0;">
+
+            <h3 align="center" style="color: #fff; margin: 0;">ІНТЕРАКТИВНА БІО-НАВІГАЦІЯ</h3>
+            <div style="text-align: center; width: 100%; margin-top: 5px;">
+                <img src="media/human_map1.png" width="940" usemap="#body_map" style="display: block; margin: 0 auto; border-radius: 5px; filter: drop-shadow(0 0 15px rgba(0,212,255,0.25));">
+                <map name="body_map">
+                    <area shape="rect" coords="310,20,630,75" href="sleep.html" title="Якість сну">
+                    <area shape="rect" coords="220,90,730,620" href="activity.html" title="Фізичні навантаження">
+                    <area shape="rect" coords="610,635,800,685" href="activity.html" title="Фізичні навантаження">
+                </map>
+            </div>
+        </div>
+
+        <div id="rightBlock" class="index-panel">
+            <h3 align="center" style="color: #00d4ff; margin-bottom: 15px;">[ КОНСОЛЬ ]</h3>
+
+            <div style="padding: 15px; background: rgba(0, 212, 255, 0.05); border-radius: 5px; border: 1px solid rgba(0, 212, 255, 0.2); margin-bottom: 20px;">
+                <small style="color: #94a3b8; font-size: 0.7em;">SESSION_ID:</small><br>
+                <b id="user-status" style="font-family: monospace; font-size: 0.9em; color: #ffcc00;">GUEST_TERMINAL</b>
+            </div>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">🎛️</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">Audio Stream Driver</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Потокова обробка та декодування фонового звукового супроводу.</p>
+                </div>
+            </div>
+
+            <h4 style="margin: 5px 0 10px; border-left: 3px solid #00d4ff; padding-left: 10px; font-size: 0.9em;">AUDIO_STREAM:</h4>
+            <audio src="media/background_theme.mp3" controls loop style="width: 100%; height: 30px; margin-bottom: 15px;">
+                Браузер не підтримує аудіо.
+            </audio>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">📈</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">Metabolic Activity Log</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Фіксація відхилень показників життєдіяльності та циклів активності.</p>
+                </div>
+            </div>
+
+            <h4 style="margin: 10px 0 5px; border-left: 3px solid #00d4ff; padding-left: 10px; font-size: 0.9em;">VITAL-NEWS:</h4>
+            <marquee direction="up" scrollamount="2" height="120px" style="font-size: 0.8em; color: #566573; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+                - <b>UPDATE:</b> Алгоритми оптимізації ядра Aiven Cloud оновлено...<br><br>
+                - <b>TIP:</b> Показник ІМТ в ме輳 22.0 є оптимальним для метаболізму...<br><br>
+                - <b>TECH:</b> Сервер Render Cloud працює в штатному режимі (100% uptime)...<br><br>
+                - <b>INFO:</b> База даних успішно деплоєна, індекси реструктуризовано...
+            </marquee>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">🌐</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">Render Cloud Gateway</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Мережевий編терфейс обміну пакетами з веб-службами хостингу.</p>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span style="font-size: 1.5em;">🧠</span>
+                <div>
+                    <b style="color: #fff; font-size: 0.9em;">Neural Activity Graph</b>
+                    <p style="margin: 2px 0 0; font-size: 0.75em; color: #94a3b8;">Аналіз патернів перевтоми, сну та завантаження нервової системи.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: auto; padding: 10px; border-top: 1px solid #1a2635; text-align: center;">
+                <p style="font-size: 1em; color: #2ecc71; margin: 0;">● SYSTEM STATUS: ONLINE</p>
+                <p style="font-size: 1em; color: #555; margin-top: 5px;">SECURE_TUNNEL: ENABLED</p>
+            </div>
+        </div>
+    </div>
+
+    <div style="max-width: 1650px; margin: 0 auto; padding: 0 20px; box-sizing: border-box;">
+
+        <div id="quiz-container" style="background: rgba(11, 17, 26, 0.9); border: 1px solid #00d4ff; padding: 25px; margin: 20px auto; width: 100%; max-width: 1000px; border-radius: 10px; color: #fff; box-sizing: border-box;">
+            <h3 style="color: #00d4ff; text-align: center; margin-top: 0;">[ ПЕРЕВІРКА ЗНАНЬ: HEALTH_QUIZ ]</h3>
+            <div id="quiz-content">
+                <p id="question" style="font-family: monospace; font-size: 1.1em;"></p>
+                <div id="options" style="display: grid; gap: 10px; margin-top: 20px;"></div>
+            </div>
+            <div id="quiz-result" style="display:none; text-align: center;">
+                <h4 id="score-text" style="font-size: 1.5em; color: #2ecc71;"></h4>
+                <button onclick="location.reload()" class="butt-neon" style="padding: 10px 25px; cursor: pointer;">ПРОЙТИ ЗНОВУ</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 30px auto; padding: 20px; background: rgba(11, 17, 26, 0.6); border: 1px solid #1a2635; width: 100%; max-width: 1000px; border-radius: 5px; box-sizing: border-box;">
+            <button type="button" onclick="runInteractiveSurvey()" class="butt-neon" style="padding: 10px 25px; background: transparent; color: #00d4ff; border: 2px solid #00d4ff; font-weight: bold; cursor: pointer; border-radius: 5px; text-transform: uppercase;">
+                Запустити опитування користувача
+            </button>
+            <div id="survey-result" style="margin-top: 20px; font-size: 1.2em; color: #fff; font-weight: bold; min-height: 25px;">
+                <span style="color: #566573; font-weight: normal; font-size: 0.9em;">Очікування запуску тестів...</span>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 30px auto 50px auto; padding: 25px; background: rgba(11, 17, 26, 0.6); border: 1px solid #1a2635; width: 100%; max-width: 1000px; border-radius: 5px; box-sizing: border-box;">
+
+            <form style="display: inline-block; text-align: left; background: #070b14; padding: 20px; border: 1px solid #1a2635; border-radius: 5px;">
+                <h2 style="color: #00d4ff; font-size: 1.2em; margin-top: 0; margin-bottom: 15px; text-align: center;">Програма швидкого визначення ІМТ</h2>
+
+                <p style="color: #94a3b8;">
+                    Введіть зріст (см): <br>
+                    <input type="number" id="k1" required style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 8px; width: 250px; border-radius: 5px; margin-top: 5px;">
+                </p>
+
+                <p style="color: #94a3b8;">
+                    Введіть вагу (кг): <br>
+                    <input type="number" id="k2" required style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 8px; width: 250px; border-radius: 5px; margin-top: 5px;">
+                </p>
+
+                <center style="margin-top: 20px;">
+                    <input type="button" value="Обрахувати" onclick="rez()" class="butt-neon" style="padding: 10px 25px; background: transparent; color: #00d4ff; border: 2px solid #00d4ff; font-weight: bold; cursor: pointer; border-radius: 5px; text-transform: uppercase;">
+                </center>
+
+                <hr style="border: 0; border-top: 1px dashed #1a2635; margin: 20px 0;">
+
+                <div id="textrez" style="text-align: center; color: #fff; font-size: 1.1em; font-weight: bold; min-height: 20px;">
+                    Очікування введення біометрії...
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="gpn.js" charset="UTF-8"></script>
+
+    <script>
+        const savedId = localStorage.getItem('vitalsync_id');
+        if (savedId) {
+            const statusEl = document.getElementById('user-status');
+            statusEl.innerText = 'VS-' + savedId + '-AUTH';
+            statusEl.style.color = '#2ecc71';
+        }
+
+        function startVitalSync() {
+            window.location.href = savedId ? 'profile.html' : 'register.html';
+        }
+        function displayBmiResult(bmiValue, marker) {
+            var statusText = "";
+            if (marker === "deficit") statusText = " (Дефіцит ваги)";
+            if (marker === "norma") statusText = " (Норма)";
+            if (marker === "overweight") statusText = " (Надмірна вага)";
+
+            document.getElementById('textrez').innerHTML =
+                'Розрахований ІМТ: <span style="color: #00d4ff; font-weight: bold;">' + bmiValue + '</span>' + statusText;
+        }
+
+        const quizData = [
+            { q: "Яка норма води на 1 кг ваги?", a: ["15 мл", "30-35 мл", "50 мл"], correct: 1 },
+            { q: "Ідеальна норма ІМТ?", a: ["15.5 - 18.0", "18.5 - 24.9", "25.0 - 29.9"], correct: 1 },
+            { q: "Скільки годин сну потрібно?", a: ["4-5 год", "7-9 год", "10-12 год"], correct: 1 },
+            { q: "Кроків за версією ВООЗ?", a: ["3 000", "5 000", "10 000"], correct: 2 },
+            { q: "Що таке профіцит калорій?", a: ["Дефіцит", "Баланс", "Надлишок"], correct: 2 }
+        ];
+
+        let currentQ = 0; let score = 0;
+
+        function showQuestion() {
+            const qObj = quizData[currentQ];
+            document.getElementById('question').innerText = `REQ_DATA [${currentQ + 1}/${quizData.length}]: ${qObj.q}`;
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            qObj.a.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.style = "background: #1a2635; color: #00d4ff; border: 1px solid #00d4ff; padding: 12px; cursor: pointer; text-align: left; font-family: monospace;";
+                btn.onclick = () => {
+                    if (index === qObj.correct) score++;
+                    currentQ++;
+                    if (currentQ < quizData.length) showQuestion();
+                    else showResult();
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function showResult() {
+            document.getElementById('quiz-content').style.display = 'none';
+            const res = document.getElementById('quiz-result');
+            res.style.display = 'block';
+            document.getElementById('score-text').innerText = `RESULT: ${score} / ${quizData.length}`;
+        }
+        showQuestion();
+
+        function runInteractiveSurvey() {
+            const resultBlock = document.getElementById('survey-result');
+            var n1 = window.prompt("Введіть своє ім'я.", "Наприклад - Іван");
+            if (n1 === null) {
+                resultBlock.innerHTML = `<span style="color: #ff4b2b;">Дія була відмінена</span>`;
+                return;
+            }
+            var n2 = window.prompt("Введіть своє прізвище.", "Наприклад - Іванченко");
+            if (n2 === null) {
+                resultBlock.innerHTML = `<span style="color: #ff4b2b;">Дія була відмінена</span>`;
+                return;
+            }
+            var n3 = window.prompt("Як Вас по батькові?", "Наприклад - Іванович");
+            if (n3 === null) {
+                resultBlock.innerHTML = `<span style="color: #ff4b2b;">Дія була відмінена</span>`;
+                return;
+            }
+            resultBlock.innerHTML = `<span style="color: #2ecc71;">Привіт ${n2} ${n1} ${n3}! Радий тебе бачити!</span>`;
+        }
+    </script>
+</body>
+</html>
